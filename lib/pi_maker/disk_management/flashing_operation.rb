@@ -1,9 +1,11 @@
-require 'io/wait'
+require 'open3'
 
 module PiMaker
   module DiskManagement
     # Wraps a pipe running dd to write the image to the SD card
     class FlashingOperation
+      WriteError = Class.new(StandardError)
+
       # The image being flashed
       attr_reader :image_path
       # The disk to flash to
@@ -26,17 +28,32 @@ module PiMaker
       def call
         raise Errno::ENOENT, 'Image does not exist' unless File.exist?(image_path)
 
-        @pipe = IO.popen(
-          "sudo dd bs=1M if=#{image_path} of=#{disk.raw_disk_path}",
-          err: %i[child out]
+        stdin, @pipe, @process = Open3.popen2e(
+          'sudo', 'dd', 'bs=1048576', "if=#{image_path}", "of=#{disk.raw_disk_path}"
         )
-
+        stdin.close
+        @output = Thread.new(pipe) do |stream|
+          begin
+            stream.read
+          ensure
+            stream.close
+          end
+        end
         self
       end
 
-      # Returns true once the pipe is ready for reading, which indicates completeness
+      # Whether the writer has exited.
       def finished?
-        pipe&.ready?
+        @process && !@process.alive?
+      end
+
+      # Wait for the write and surface any diagnostic from the writer.
+      def wait
+        status = @process.value
+        diagnostic = @output.value.strip
+        raise WriteError, "Image write failed (#{status}): #{diagnostic}" unless status.success?
+
+        status
       end
     end
   end

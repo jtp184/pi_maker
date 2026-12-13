@@ -73,7 +73,7 @@ module PiMaker
     def prompt(options = {})
       require 'tty-prompt'
       TTY::Prompt.new(
-        {
+        **{
           interrupt: proc do
             puts
             puts 'Exiting...'

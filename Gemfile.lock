@@ -2,6 +2,7 @@ PATH
   remote: .
   specs:
     pi_maker (0.1.0)
+      abbrev (~> 0.1)
       net-scp (~> 4.0)
       net-ssh (~> 7.3)
       ostruct (~> 0.6)
@@ -25,6 +26,7 @@ PATH
 GEM
   remote: https://rubygems.org/
   specs:
+    abbrev (0.1.2)
     activesupport (8.1.2)
       base64
       bigdecimal
@@ -192,6 +194,7 @@ DEPENDENCIES
   strings-case (~> 0.4)
 
 CHECKSUMS
+  abbrev (0.1.2) sha256=ad1b4eaaaed4cb722d5684d63949e4bde1d34f2a95e20db93aecfe7cbac74242
   activesupport (8.1.2) sha256=88842578ccd0d40f658289b0e8c842acfe9af751afee2e0744a7873f50b6fdae
   addressable (2.8.9) sha256=cc154fcbe689711808a43601dee7b980238ce54368d23e127421753e46895485
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
