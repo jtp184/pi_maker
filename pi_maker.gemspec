@@ -30,6 +30,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency 'simplecov', '~> 0.22'
   spec.add_development_dependency 'strings-case', '~> 0.4'
 
+  spec.add_runtime_dependency 'abbrev', '~> 0.1'
   spec.add_runtime_dependency 'ostruct', '~> 0.6'
   spec.add_runtime_dependency 'net-scp', '~> 4.0'
   spec.add_runtime_dependency 'net-ssh', '~> 7.3'

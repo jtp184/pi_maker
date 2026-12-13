@@ -23,9 +23,11 @@ module PiMaker
 
           @flashing = PiMaker::DiskManagement.write_image(@options[:image], @disk)
 
-          nil until @flashing.finished?
+          @flashing.wait
 
           prompt.say("Wrote image to #{@disk}")
+        rescue DiskManagement::FlashingOperation::WriteError => e
+          raise CLI::Error, e.message
         end
 
         def run_interactive(input: $stdin, output: $stdout)
@@ -46,9 +48,12 @@ module PiMaker
 
           spinbar.auto_spin
 
-          nil until @flashing.finished?
+          @flashing.wait
 
           spinbar.success("Wrote image to #{@disk}")
+        rescue DiskManagement::FlashingOperation::WriteError => e
+          spinbar&.error
+          raise CLI::Error, e.message
         end
 
         private
